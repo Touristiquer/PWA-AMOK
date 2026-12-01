@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#dc3545">
+  <meta name="robots" content="noindex">
+  <title>AMOK Surveillance - Démo</title>
+
+  <link rel="icon" type="image/svg+xml" href="../app/images/favicon.svg" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link href="css/admin.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-5">
+        <div class="card shadow-lg border-0">
+          <div class="card-header bg-danger text-white">
+            <h1 class="h4 mb-0 text-center">AMOK Surveillance</h1>
+          </div>
+          <div class="card-body p-4">
+            <div class="text-center mb-2">
+              <img src="../app/images/web-app-manifest-512x512.png" alt="" width="80" class="mb-3">
+              <h2 class="h5">Connexion sécurisée</h2>
+              <p class="text-muted small">Centre de contrôle pour la gestion des alertes AMOK</p>
+            </div>
+
+            <div class="alert alert-secondary small py-2">
+              <i class="bi bi-info-circle me-1"></i>Démo : identifiant <strong>police</strong>, mot de passe
+              <strong>demo</strong>
+            </div>
+
+            <form id="loginForm" novalidate>
+              <div class="mb-3">
+                <label for="username" class="form-label">Identifiant</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-person"></i></span>
+                  <input type="text" class="form-control" id="username" autocomplete="username" maxlength="40"
+                    required>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="password" class="form-label">Mot de passe</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-key"></i></span>
+                  <input type="password" class="form-control" id="password" autocomplete="current-password"
+                    maxlength="40" required>
+                </div>
+              </div>
+              <div id="loginError" class="alert alert-danger d-none" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>Identifiants incorrects
+              </div>
+              <button type="submit" class="btn btn-danger w-100 mt-2 py-2">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Accéder au tableau de bord
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN VIEW -->
+  <div id="mainView" class="d-none">
+    <nav class="navbar navbar-dark bg-danger shadow-sm sticky-top">
+      <div class="container-fluid">
+        <span class="navbar-brand d-flex align-items-center">
+          <img src="../app/images/web-app-manifest-512x512.png" alt="" class="app-icon me-2">
+          <span>AMOK Surveillance</span>
+        </span>
+        <div class="ms-auto d-flex align-items-center gap-2">
+          <span id="lastRefresh" class="badge bg-light text-dark d-none d-sm-inline-flex align-items-center">
+            <i class="bi bi-arrow-repeat me-1"></i>--
+          </span>
+          <button id="refreshBtn" class="btn btn-sm btn-light" aria-label="Rafraîchir">
+            <i class="bi bi-arrow-repeat"></i><span class="d-none d-md-inline ms-1">Rafraîchir</span>
+          </button>
+          <button id="logoutBtn" class="btn btn-sm btn-outline-light" aria-label="Déconnexion">
+            <i class="bi bi-box-arrow-right"></i><span class="d-none d-md-inline ms-1">Déconnexion</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container py-4">
+      <!-- Alertes actives -->
+      <section id="alertesActives" class="mb-4" aria-live="polite">
+        <h2 class="h5 section-title">
+          <i class="bi bi-exclamation-triangle-fill text-danger me-2"></i>Alertes actives
+          <span class="badge bg-danger" id="activeAlerts">0</span>
+        </h2>
+        <div id="noActiveAlerts" class="alert alert-success">
+          <i class="bi bi-check-circle-fill me-2"></i>
+          Aucune alerte active en ce moment. Tous les établissements sont en sécurité.
+        </div>
+        <div id="activeAlertsContainer" class="row g-3 d-none"></div>
+      </section>
+
+      <!-- Récapitulatif -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-6">
+          <div class="card dashboard-card h-100">
+            <div class="card-body d-flex align-items-center">
+              <div class="rounded bg-primary bg-opacity-10 p-3 me-3"><i class="bi bi-building text-primary fs-4"></i>
+              </div>
+              <div>
+                <div class="h3 mb-0" id="etabCount">--</div>
+                <small class="text-muted">Établissements surveillés</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card dashboard-card h-100">
+            <div class="card-body d-flex align-items-center">
+              <div class="rounded bg-info bg-opacity-10 p-3 me-3"><i class="bi bi-clock-history text-info fs-4"></i>
+              </div>
+              <div>
+                <div class="h3 mb-0" id="lastActivity">--</div>
+                <small class="text-muted">Dernière alerte</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Liste des établissements -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+          <h2 class="h5 mb-0"><i class="bi bi-list-ul me-2 text-primary"></i>Liste des établissements</h2>
+          <div class="dropdown">
+            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"
+              aria-expanded="false" id="filterBtn">
+              <i class="bi bi-filter me-1"></i>Tous
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="filterBtn">
+              <li><button class="dropdown-item" data-filter="all">Tous</button></li>
+              <li><button class="dropdown-item" data-filter="ALARME">En alerte</button></li>
+              <li><button class="dropdown-item" data-filter="TEST">En test</button></li>
+              <li><button class="dropdown-item" data-filter="NORMAL">Normal</button></li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="etablissementsTable">
+              <thead class="table-light">
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Établissement</th>
+                  <th scope="col">État</th>
+                  <th scope="col">Mode test</th>
+                  <th scope="col" class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guide rapide -->
+      <div class="card shadow-sm">
+        <div class="card-header bg-white py-3">
+          <h2 class="h5 mb-0"><i class="bi bi-info-circle me-2 text-info"></i>Guide rapide</h2>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <h3 class="h6"><i class="bi bi-shield-exclamation text-danger me-1"></i>Alerte AMOK</h3>
+              <p class="small text-muted mb-0">Une alerte signale une menace immédiate. Les informations envoyées par
+                les enseignants apparaissent en direct.</p>
+            </div>
+            <div class="col-md-4 mb-3">
+              <h3 class="h6"><i class="bi bi-gear text-warning me-1"></i>Mode test</h3>
+              <p class="small text-muted mb-0">Le mode test permet de vérifier le système sans déclencher
+                d'intervention réelle : les alertes sont marquées « TEST ».</p>
+            </div>
+            <div class="col-md-4 mb-3">
+              <h3 class="h6"><i class="bi bi-arrow-repeat text-success me-1"></i>Rafraîchissement</h3>
+              <p class="small text-muted mb-0">Les données se mettent à jour automatiquement. Le bouton « Rafraîchir »
+                force une mise à jour immédiate.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Détails de l'alerte -->
+    <div class="modal fade" id="alertDetailsModal" tabindex="-1" aria-labelledby="alertDetailsTitle" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header bg-danger text-white">
+            <h5 class="modal-title" id="alertDetailsTitle">
+              <i class="bi bi-exclamation-triangle-fill me-2"></i><span>Détails de l'alerte</span>
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+          </div>
+          <div class="modal-body" id="alertDetailsContent"></div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+            <button type="button" class="btn btn-danger" id="resetAlertButton">
+              <i class="bi bi-x-circle me-2"></i>Clôturer l'alerte
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carte -->
+    <div class="modal fade" id="mapModal" tabindex="-1" aria-labelledby="mapModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title" id="mapModalTitle"><i class="bi bi-geo-alt-fill me-2"></i><span>Localisation</span>
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+          </div>
+          <div class="modal-body p-0">
+            <div id="map"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+      <div id="toast" class="toast align-items-center text-bg-success border-0" role="status" aria-live="polite"
+        aria-atomic="true">
+        <div class="d-flex">
+          <div class="toast-body" id="toastMessage"></div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+            aria-label="Fermer"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

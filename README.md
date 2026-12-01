@@ -17,7 +17,34 @@ Deux sites reliés entre eux :
 - **L'application pour les enseignants**, installable sur l'écran d'accueil du téléphone. Un gros bouton rouge « ALERTE AMOK » déclenche l'alerte en moins de 10 secondes, avec la position GPS, puis permet d'ajouter des informations utiles : salle, nombre de personnes, blessés, contact.
 - **La plateforme de surveillance pour les forces de l'ordre**, qui affiche en direct les établissements en alerte sur une carte interactive, avec le détail de chaque signalement. L'alerte est réinitialisée une fois la situation résolue.
 
-C'est un prototype complet et fonctionnel, pensé pour des exercices de simulation ou comme base d'un véritable outil de sécurité.
+Au moment du TPI, c'était un prototype complet et fonctionnel, pensé pour des exercices de simulation ou comme base d'un véritable outil de sécurité.
+
+## Démo en ligne
+
+Le dossier [`demo/`](demo/) contient une version de démonstration que tout le monde peut tester sans risque :
+
+- l'app enseignant et la plateforme de surveillance tournent entièrement dans le navigateur, avec un faux serveur (`demo/shared/store.js`) qui reprend les opérations de l'API PHP ;
+- les deux écrans se mettent à jour en direct (BroadcastChannel), côte à côte sur la page d'accueil de la démo ;
+- chaque visiteur a son propre bac à sable : rien n'est envoyé sur Internet, aucune donnée personnelle n'est stockée sur un serveur, et la démo revient à son état de base après 15 minutes ;
+- les établissements sont fictifs, la position GPS est simulée et la vérification par email est remplacée par une validation locale ;
+- la carte utilise Leaflet et OpenStreetMap (pas de clé d'API).
+
+C'est un site statique : il suffit de publier le contenu de `demo/` sur un hébergement web. Le fichier `demo/.htaccess` ajoute les en-têtes de sécurité (CSP, anti-iframe externe, etc.) sur Apache.
+
+## État du code
+
+Le code PHP et le client de ce dépôt viennent d'une version intermédiaire du projet : certaines requêtes ne correspondent plus au schéma de la base, et le JavaScript de la plateforme de surveillance d'origine a été perdu (seule la page HTML subsiste). La plateforme de surveillance de la démo a été reconstruite à partir du rapport de TPI, en gardant l'architecture MVC.
+
+## Sécurité
+
+Points relevés lors de la relecture du code, à corriger avant toute mise en production du backend PHP :
+
+- l'API ne vérifie pas l'authentification : il faudrait contrôler la session (ou un jeton) sur chaque requête, et réserver la surveillance aux comptes des forces de l'ordre ;
+- les données des personnes qui donnent l'alerte (nom, téléphone, position) ne doivent être lisibles que par la surveillance ;
+- l'envoi du code par email doit être limité (nombre d'essais, délai) pour éviter les abus ;
+- CORS est ouvert à toutes les origines, et les messages d'erreur renvoient des détails techniques.
+
+Les identifiants (base de données, SMTP) ne sont pas versionnés : voir les fichiers `*.example.php`.
 
 ## Technologies
 

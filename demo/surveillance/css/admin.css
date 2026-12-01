@@ -1,0 +1,99 @@
+/* AMOK Surveillance - Styles */
+
+.app-icon {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  margin-bottom: 1rem;
+}
+
+.dashboard-card {
+  border: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+}
+
+/* Carte d'alerte active */
+.alert-card {
+  border: 2px solid #dc3545;
+  overflow: hidden;
+}
+
+.alert-card.is-test {
+  border-color: #ffc107;
+}
+
+.alert-card .card-header {
+  background: #dc3545;
+  color: #fff;
+}
+
+.alert-card.is-test .card-header {
+  background: #ffc107;
+  color: #212529;
+}
+
+.alert-card.is-new {
+  animation: flash 1.2s ease 3;
+}
+
+@keyframes flash {
+  50% {
+    box-shadow: 0 0 0 .5rem rgba(220, 53, 69, .35);
+  }
+}
+
+.stat {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Chronologie des signalements */
+.report-col {
+  min-width: 260px;
+}
+
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-left: 2px solid #dee2e6;
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 .9rem 1rem;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: .35rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #adb5bd;
+}
+
+.timeline li:first-child::before {
+  background: #dc3545;
+}
+
+#map {
+  width: 100%;
+  height: min(70vh, 500px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert-card.is-new {
+    animation: none;
+  }
+}
