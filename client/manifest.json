@@ -1,0 +1,10 @@
+{
+    "name": "AMOK Alert",
+    "short_name": "AMOK",
+    "description": "Application d'alerte AMOK pour les établissements",
+    "start_url": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#ffffff",
+    "theme_color": "#dc3545"
+}

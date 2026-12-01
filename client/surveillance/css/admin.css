@@ -1,0 +1,601 @@
+/* Style personnalisé pour la PWA AMOK - Dashboard */
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* Style de la barre de navigation */
+.navbar {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Styles des onglets de navigation */
+.nav-tab {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  transition: all 0.2s;
+}
+
+.nav-tab:hover {
+  color: white;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-tab.active {
+  color: white;
+  background-color: rgba(255, 255, 255, 0.2);
+  font-weight: 500;
+}
+
+/* Style pour l'icône de l'application */
+.app-icon {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+/* Effets de hover vert pour les formulaires */
+
+/* Style pour le groupe d'input au survol */
+.input-group:hover {
+  border-radius: 0.375rem;
+  box-shadow: 0 0 0 0.25rem rgba(167, 40, 40, 0.15);
+}
+
+/* Changement de couleur des bordures au survol */
+.input-group:hover .form-control,
+.input-group:hover .input-group-text {
+  border-color: #a72828;
+}
+
+/* Style pour l'icône au survol */
+.input-group:hover .input-group-text {
+  background-color: rgba(167, 40, 40, 0.1);
+  color: #a72828;
+}
+
+/* Style quand l'input est en focus */
+.form-control:focus {
+  border-color: #a72828 !important;
+  box-shadow: 0 0 0 0.25rem rgba(167, 40, 40, 0.25) !important;
+}
+
+/* Effet sur l'input-group-text quand l'input est en focus */
+.input-group:focus-within .input-group-text {
+  border-color: #a72828;
+  background-color: rgba(167, 40, 40, 0.1);
+  color: #a72828;
+}
+
+/* Transitions douces */
+.input-group,
+.form-control,
+.input-group-text {
+  transition: all 0.3s ease;
+}
+
+/* Animation pour les alertes actives */
+.alert-active {
+  animation: pulse 2s infinite;
+  background-color: rgba(220, 53, 69, 0.1);
+  font-weight: 500;
+}
+
+.alarm-active#alertButton {
+  background-color: #dc3545 !important;
+  border-color: #dc3545 !important;
+  color: white !important;
+}
+
+.alarm-active#alertButton:hover {
+  background-color: #c82333 !important;
+  border-color: #bd2130 !important;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.4);
+    background-color: rgba(220, 53, 69, 0.1);
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px rgba(220, 53, 69, 0);
+    background-color: rgba(220, 53, 69, 0.05);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+    background-color: rgba(220, 53, 69, 0.1);
+  }
+}
+
+/* Animation gyrophare pour les établissements en alerte */
+.gyro {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Animation de chargement */
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Style des badges */
+.badge {
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  padding: 0.35em 0.65em;
+}
+
+/* Badges spécifiques pour les états */
+.badge-alarm {
+  background-color: #dc3545;
+  color: white;
+  padding: 0.35em 0.65em;
+  border-radius: 0.25rem;
+  font-size: 0.75em;
+}
+
+.badge-normal {
+  background-color: #198754;
+  color: white;
+  padding: 0.35em 0.65em;
+  border-radius: 0.25rem;
+  font-size: 0.75em;
+}
+
+.badge-test {
+  background-color: #ffc107;
+  color: #343a40;
+  padding: 0.35em 0.65em;
+  border-radius: 0.25rem;
+  font-size: 0.75em;
+}
+
+/* Style des boutons */
+.btn {
+  border-radius: 0.25rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+}
+
+.btn-sm {
+  font-size: 0.75rem;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.btn-danger:hover {
+  box-shadow: 0 3px 8px rgba(220, 53, 69, 0.4);
+}
+
+/* Styles du tableau */
+.table-responsive {
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+
+#etablissementsTable th {
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+#etablissementsTable tbody tr {
+  transition: all 0.2s;
+}
+
+#etablissementsTable tbody tr:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* Dashboard cards */
+.dashboard-card {
+  border: none;
+  border-radius: 0.5rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.dashboard-card:hover {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* Section title style */
+.section-title {
+  border-bottom: 2px solid #dee2e6;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* Alert priority card styling */
+.alert-priority-view {
+  border-left: 5px solid #dc3545;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+  overflow: hidden;
+}
+
+.alert-priority-view:hover {
+  box-shadow: 0 5px 15px rgba(220, 53, 69, 0.2);
+}
+
+.alert-message {
+  background-color: rgba(255, 193, 7, 0.1);
+  border-left: 5px solid #ffc107;
+  padding: 10px 15px;
+  margin-bottom: 15px;
+  border-radius: 0.25rem;
+}
+
+.action-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.action-button-group .btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* Style login page */
+#loginView .card {
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s;
+}
+
+#loginView .card:hover {
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+#loginView .card-header {
+  padding: 1.25rem;
+}
+
+/* Animation de shake pour les erreurs de login */
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-5px);
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.shake {
+  animation: shake 0.5s;
+}
+
+/* Stylisation des contenus d'onglets */
+.tab-content {
+  transition: opacity 0.3s;
+}
+
+.tab-content.active {
+  opacity: 1;
+}
+
+.tab-content:not(.active) {
+  display: none;
+  opacity: 0;
+}
+
+/* Stylisation des infocartes pour les personnaliser davantage */
+.info-card {
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s;
+}
+
+.info-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Timeline styling */
+.timeline-container {
+  position: relative;
+  padding: 20px 0;
+}
+
+.timeline {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.timeline::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  background-color: #e9ecef;
+  top: 0;
+  bottom: 0;
+  left: 24px;
+  margin-left: -1px;
+}
+
+.timeline-item {
+  padding: 10px 40px 10px 50px;
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.timeline-badge {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  left: 12px;
+  background-color: #007bff;
+  border: 4px solid white;
+  border-radius: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 10px;
+}
+
+.timeline-panel {
+  padding: 15px;
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.timeline-heading {
+  border-bottom: 1px solid #e9ecef;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+/* Map container */
+.map-container {
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+/* Focus outline styling for accessibility */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid rgba(13, 110, 253, 0.25);
+  outline-offset: 2px;
+}
+
+/* Tooltips styling */
+.tooltip {
+  --bs-tooltip-bg: #343a40;
+  --bs-tooltip-opacity: 0.95;
+}
+
+/* Transitions pour les changements de vue */
+.fade-transition {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.fade-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.fade-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Auto-refresh indicator */
+#autoRefreshIndicator {
+  transition: all 0.3s;
+}
+
+/* Amélioration des toasts */
+.toast {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Placeholder de la carte */
+.map-placeholder {
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fa;
+  border-radius: 0.5rem;
+  border: 1px dashed #dee2e6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .dashboard-card {
+    margin-bottom: 1rem;
+  }
+
+  .action-button-group {
+    flex-direction: column;
+  }
+
+  .navbar-brand {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .card {
+    margin-bottom: 1rem;
+  }
+
+  #etablissementsTable th,
+  #etablissementsTable td {
+    font-size: 0.85rem;
+    padding: 0.5rem;
+  }
+
+  .action-button-group .btn {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .timeline-item {
+    padding-left: 40px;
+  }
+
+  .section-title {
+    font-size: 1.1rem;
+  }
+}
+
+/* Animations */
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Style pour mettre en évidence les nouvelles alertes */
+.highlight-new {
+  animation: highlightNew 2s ease-in-out;
+}
+
+@keyframes highlightNew {
+  0% {
+    background-color: rgba(220, 53, 69, 0.15);
+  }
+
+  50% {
+    background-color: rgba(220, 53, 69, 0.25);
+  }
+
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* Amélioration des contrastes pour l'accessibilité */
+.text-muted {
+  color: #656d76 !important;
+}
+
+.btn-outline-secondary {
+  border-color: #6c757d;
+  color: #495057;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #6c757d;
+  color: white;
+}
+
+/* Amélioration de l'expérience utilisateur sur les boutons d'actions */
+.btn-action {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-action:after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.4);
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1, 1) translate(-50%, -50%);
+  transform-origin: 50% 50%;
+}
+
+.btn-action:focus:not(:active)::after {
+  animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+
+  20% {
+    transform: scale(20, 20);
+    opacity: 0.3;
+  }
+
+  100% {
+    transform: scale(50, 50);
+    opacity: 0;
+  }
+}

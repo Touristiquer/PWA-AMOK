@@ -1,0 +1,10 @@
+# Identifiants : ne jamais versionner
+server/config/ConfigConnection.php
+server/config/mail_config.php
+
+# Système
+desktop.ini
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
