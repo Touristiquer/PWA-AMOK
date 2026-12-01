@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>PWA AMOK - Démo intégrée</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/demo.css">
+</head>
+
+<body class="embed">
+  <div class="bar">
+    <span class="timer">Démo locale, réinitialisation dans <b id="timer">15:00</b></span>
+    <span>
+      <button class="reset" id="reset">Réinitialiser</button>
+      <a href="./" target="_blank" rel="noopener">Plein écran ↗</a>
+    </span>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Choisir l'écran">
+    <button role="tab" id="tab-app" aria-selected="true" aria-controls="pane-app">App enseignant</button>
+    <button role="tab" id="tab-surv" aria-selected="false" aria-controls="pane-surv">Surveillance</button>
+  </div>
+
+  <main class="stage">
+    <section class="pane" id="pane-app" role="tabpanel" aria-labelledby="tab-app">
+      <h2>App enseignant</h2>
+      <div class="phone"><iframe src="app/" title="Application enseignant AMOK"></iframe></div>
+    </section>
+    <section class="pane" id="pane-surv" role="tabpanel" aria-labelledby="tab-surv" hidden-mobile>
+      <h2>Surveillance <span>police / demo</span></h2>
+      <div class="desk"><iframe src="surveillance/" title="Plateforme de surveillance AMOK"></iframe></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/demo.js"></script>
+</body>
+
+</html>
