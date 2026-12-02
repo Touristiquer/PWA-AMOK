@@ -6,6 +6,8 @@ Application web progressive (PWA) pour déclencher une alerte en cas d'attaque d
 
 Travail pratique individuel (TPI) du CFC d'informaticien, École des métiers de Fribourg (EMF), 2025.
 
+> **À propos de ce dépôt** : le code n'était pas sur GitHub pendant le TPI. Je l'ai importé ici en 2026, en un seul commit, pour que le projet puisse être consulté. Les commits suivants ajoutent la démo publique.
+
 ## Le problème
 
 Dans le canton de Fribourg, les élèves apprennent dès la 9H comment réagir en cas d'attaque de type AMOK. Mais aucun outil ne permet de donner l'alerte rapidement : les enseignants doivent appeler le 117, ce qui peut être long, difficile, voire impossible dans une situation critique.
